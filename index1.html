@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حول نادي برينسيبيا | Principia Club</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0a192f, #1c2541);
+      color: #fff;
+    }
+
+    .navbar {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 0;
+    }
+
+    .btn {
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border: 2px solid #00bcd4;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .btn:hover, .btn.active {
+      background-color: #00bcd4;
+      color: #000;
+    }
+
+    .content {
+      max-width: 900px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #00e5ff;
+    }
+
+    p {
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    hr {
+      border: 1px solid #00bcd4;
+      margin: 30px 0;
+    }
+
+    /* 🤖 روبوتات */
+    .robot {
+      position: fixed;
+      width: 80px;
+      height: 80px;
+      animation: float 4s ease-in-out infinite;
+      z-index: 5;
+      transition: transform 0.3s;
+    }
+
+    .robot:hover {
+      transform: scale(1.2) rotate(5deg);
+    }
+
+    .robot-left {
+      left: 30px;
+      bottom: 50px;
+    }
+
+    .robot-right {
+      right: 30px;
+      top: 100px;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+  </style>
+</head>
+<body dir="rtl">
+
+  <nav class="navbar">
+    <ul class="nav-links">
+      <li><a href="t.html" class="btn">الرئيسية</a></li>
+      <li><a href="about.html" class="btn active">عن النادي</a></li>
+      <li><a href="join.html" class="btn">الانضمام</a></li>
+      <li><a href="contact.html" class="btn">اتصل بنا</a></li>
+    </ul>
+  </nav>
+
+<img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" alt="robot" class="robot robot-left">
+<img src="https://cdn-icons-png.flaticon.com/512/4712/4712101.png" alt="robot" class="robot robot-right">
+
+  <section class="content about">
+    <h1>عن نادي برينسيبيا</h1>
+    <p>
+      تأسس <strong>نادي برينسيبيا</strong> سنة <strong>2022</strong> على يد مجموعة من طلاب تخصص الفيزياء، ليكون أول نادٍ جامعي يتناول الفيزياء بمختلف فروعها. 
+      وقد استُلهم اسمه من كتاب إسحاق نيوتن الشهير <em>Philosophiæ Naturalis Principia Mathematica</em>، أحد أعظم المؤلفات في تاريخ العلم.
+    </p>
+
+    <p>
+      انطلقت فكرة النادي من رغبة أعضائه في نشر الثقافة الفيزيائية والتعريف بأهمية هذا العلم في الحياة اليومية والمجتمع الجامعي.
+      ومع مرور الوقت، تطوّر النادي ليضمّ طلبة من مختلف التخصصات، واتسعت رؤيته لتشمل مجالات التكنولوجيا، البرمجة، الرياضيات، الفيزياء والكيمياء،
+      مما جعله فضاءً علميًا يجمع بين المعرفة والتطبيق.
+    </p>
+
+    <p>
+      وقد أدى هذا التطور إلى إصدار <strong>مجلة سديم</strong>، وهي مجلة علمية تهتم بمواضيع الفيزياء، والحوسبة، ومجالات علمية متنوعة، وتعدّ أحد أبرز إنجازات النادي.
+    </p>
+
+    <p>
+      تميّز النادي منذ بداياته بتنظيم أنشطة علمية وتطبيقية، من بينها عرض وشرح مواضيع متنوعة، وإجراء تجارب كيميائية تعليمية
+      تهدف إلى تبسيط المفاهيم وتحفيز روح الاكتشاف لدى الطلبة.
+    </p>
+
+    <hr>
+
+    <h2>Principia Club (English Version)</h2>
+    <p>
+      Principia Club was founded in 2022 by a group of physics students, becoming the first university club dedicated to exploring physics in all its branches.
+      Its name was inspired by Isaac Newton’s famous work <em>Philosophiæ Naturalis Principia Mathematica</em>, one of the greatest scientific books in history.
+    </p>
+    <p>
+      The idea for the club was born out of its members’ desire to spread scientific culture and highlight the importance of physics in everyday life and the academic community.
+    </p>
+    <p>
+      Over time, the club evolved to include students from various disciplines, broadening its vision to encompass fields such as technology, programming, mathematics, physics, and chemistry—making it a scientific space that bridges knowledge and application.
+    </p>
+    <p>
+      This growth led to the creation of <strong>Sadeem Magazine</strong>, a scientific publication focusing on topics in physics, computing, and other scientific domains, and it stands as one of the club’s most notable achievements.
+    </p>
+    <p>
+      Since its inception, the club has been distinguished by organizing scientific and practical activities, including the presentation and explanation of diverse topics,
+      as well as educational chemistry experiments aimed at simplifying concepts and fostering a spirit of discovery among students.
+    </p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

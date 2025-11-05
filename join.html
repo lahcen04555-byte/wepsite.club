@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Join Principia Club — with 3D Robot</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{
+      --bg1: #0a0a1f;
+      --panel: rgba(255,255,255,0.06);
+      --accent: #5b2cff;
+      --accent-hover: #3a1cc7;
+      --glass: rgba(255,255,255,0.08);
+      --shadow: rgba(0,0,0,0.5);
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg, #091026 0%, #14142b 60%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* page layout: robot + form side by side */
+    .page {
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:40px;
+      padding:30px;
+      box-sizing:border-box;
+    }
+
+    /* panel */
+    .panel {
+      background: var(--panel);
+      padding:24px;
+      border-radius:14px;
+      width:100%;
+      max-width:420px;
+      box-shadow: 0 8px 30px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.02);
+      backdrop-filter: blur(6px);
+    }
+
+    .panel h2{
+      margin:0 0 12px 0;
+      font-size:1.4rem;
+      letter-spacing:0.2px;
+      color: #fff;
+      text-align:center;
+    }
+
+    form {
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    input, select, button {
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:none;
+      font-size:15px;
+      box-sizing:border-box;
+    }
+    input, select {
+      background: #fff;
+      color: #111;
+      outline: none;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      font-weight:700;
+      cursor:pointer;
+      transition:background .2s ease, transform .08s ease;
+      border-radius:10px;
+      padding:12px;
+    }
+    button:hover{ background: var(--accent-hover); transform: translateY(-2px); }
+    #msg { margin-top:8px; font-size:14px; min-height:20px; text-align:center; }
+
+    /* Robot area */
+    .robot-wrap {
+      width:420px;
+      max-width:46vw;
+      min-width:260px;
+      height:520px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      perspective:1200px;
+    }
+
+    .robot-scene {
+      width:320px;
+      height:420px;
+      transform-style:preserve-3d;
+      transition: transform 0.12s linear;
+      position:relative;
+    }
+
+    /* slight floating animation */
+    .robot-scene.auto-rotate {
+      animation: floaty 6s ease-in-out infinite;
+    }
+    @keyframes floaty {
+      0% { transform: translateY(0) rotateY(0deg); }
+      50% { transform: translateY(-6px) rotateY(4deg); }
+      100% { transform: translateY(0) rotateY(0deg); }
+    }
+
+    /* robot base */
+    .robot {
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform: translate(-50%,-50%) rotateX(12deg);
+      transform-style: preserve-3d;
+      width:260px;
+      height:360px;
+    }
+
+    /* body parts */
+    .body {
+      position:absolute;
+      left:50%;
+      top:46%;
+      transform: translate(-50%,-50%);
+      width:180px;
+      height:180px;
+      background: linear-gradient(180deg,#dfe8ff 0%, #a6baff 60%);
+      border-radius:18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 2px 6px rgba(255,255,255,0.6);
+      transform-style:preserve-3d;
+    }
+
+    .chest-panel {
+      position:absolute;
+      left:50%;
+      transform: translateX(-50%);
+      top:46%;
+      width:120px;
+      height:82px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.75));
+      border-radius:10px;
+      box-shadow: inset 0 -3px 10px rgba(0,0,0,0.15);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#123;
+      letter-spacing:1px;
+    }
+
+    .head {
+      position:absolute;
+      left:50%;
+      top:20%;
+      transform: translate(-50%, -50%);
+      width:120px;
+      height:120px;
+      background: linear-gradient(180deg,#ffffff,#cfe7ff);
+      border-radius:14px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45), inset 0 3px 8px rgba(255,255,255,0.7);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transform-style:preserve-3d;
+    }
+
+    .eye {
+      width:22px;
+      height:22px;
+      background:#041426;
+      border-radius:50%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.6), inset 0 2px 6px rgba(255,255,255,0.14);
+      position:relative;
+      margin: 0 10px;
+    }
+
+    .eye::after {
+      content:"";
+      position:absolute;
+      left:6px;
+      top:6px;
+      width:8px;
+      height:8px;
+      background: #7be0ff;
+      border-radius:50%;
+      box-shadow: 0 0 10px #7be0ff;
+      opacity:0.95;
+    }
+
+    .eyes {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transform: translateZ(18px);
+    }
+
+    .antenna {
+      position:absolute;
+      top:-18px;
+      left:50%;
+      transform:translateX(-50%);
+      width:6px;
+      height:28px;
+      background: linear-gradient(#ffefef,#ffb3b3);
+      border-radius:6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .antenna-ball {
+      position:absolute;
+      top:-8px;
+      left:50%;
+      transform:translateX(-50%);
+      width:12px;height:12px;border-radius:50%;
+      background:#ffec8a;
+      box-shadow: 0 0 18px rgba(255,236,138,0.8);
+    }
+
+    /* arms */
+    .arm {
+      position:absolute;
+      top:48%;
+      width:42px;
+      height:120px;
+      background: linear-gradient(180deg,#dfe8ff,#9fb8ff);
+      border-radius:12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+      transform-origin: top center;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+    }
+    .arm.left { left:-6%; transform: rotateZ(-8deg) translateZ(30px); }
+    .arm.right { right:-6%; transform: rotateZ(8deg) translateZ(30px); }
+
+    .hand {
+      width:36px;height:36px;border-radius:50%;
+      background:#f2f9ff;
+      margin-bottom:-6px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.35);
+    }
+
+    /* legs */
+    .leg {
+      position:absolute;
+      bottom:-8%;
+      width:56px;
+      height:120px;
+      background: linear-gradient(180deg,#eaf2ff,#b6ccff);
+      border-radius:12px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.5);
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+    }
+    .leg.left { left:26%; transform: translateX(-25%); }
+    .leg.right{ right:26%; transform: translateX(25%); }
+
+    .foot {
+      width:72px;height:20px;border-radius:10px;background:#031028;margin-bottom:-6px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.5);
+    }
+
+    /* subtle glow and indicators on chest */
+    .leds {
+      position:absolute;
+      bottom:12px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      gap:8px;
+      transform: translateZ(28px);
+    }
+    .led {
+      width:10px;height:10px;border-radius:50%;
+      background:#ffb3b3; box-shadow:0 0 8px rgba(255,179,179,0.7);
+      opacity:0.85;
+    }
+    .led.green { background:#9ee37d; box-shadow:0 0 8px rgba(158,227,125,0.7); }
+    .led.cyan { background:#7be0ff; box-shadow:0 0 8px rgba(123,224,255,0.7); }
+
+    /* responsiveness */
+    @media (max-width:980px){
+      .page { flex-direction:column-reverse; padding:20px; gap:20px; }
+      .robot-wrap{ width:80vw; height:420px; max-width:none; }
+      .panel { max-width:720px; width:95%; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- FORM PANEL -->
+    <div class="panel" role="region" aria-labelledby="joinTitle">
+      <h2 id="joinTitle">Join Principia Club</h2>
+
+      <form id="joinForm" autocomplete="on" novalidate>
+        <input type="text" id="fullname" name="fullname" placeholder="Full Name" required />
+        <input type="email" id="email" name="email" placeholder="Email" required />
+        <input type="text" id="major" name="major" placeholder="Major" required />
+        <button type="submit">Join Now</button>
+      </form>
+
+      <p id="msg" aria-live="polite"></p>
+    </div>
+
+    <!-- ROBOT SCENE -->
+    <div class="robot-wrap" aria-hidden="true">
+      <div class="robot-scene auto-rotate" id="robotScene">
+        <div class="robot" id="robot">
+          <div class="head">
+            <div class="antenna" aria-hidden="true"><div class="antenna-ball"></div></div>
+            <div class="eyes">
+              <div class="eye" aria-hidden="true"></div>
+              <div class="eye" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="body" role="img" aria-label="3D robot">
+            <div class="chest-panel">PRN</div>
+            <div class="leds" aria-hidden="true">
+              <div class="led green"></div>
+              <div class="led cyan"></div>
+              <div class="led"></div>
+            </div>
+          </div>
+
+          <div class="arm left"><div class="hand"></div></div>
+          <div class="arm right"><div class="hand"></div></div>
+
+          <div class="leg left"><div class="foot"></div></div>
+          <div class="leg right"><div class="foot"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- existing form -> Google Sheets script -->
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbw1GpMe5QVQtQYIQnmpgTxjCH30yv7_OrGzCdxY47dPzt43wJPWVEiRw0LBqwxVrdr2/exec";
+    const form = document.getElementById("joinForm");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      msg.textContent = "Submitting…";
+      const data = {
+        fullname: form.fullname.value,
+        email: form.email.value,
+        major: form.major.value
+      };
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(data)
+      })
+      .then(res => res.text())
+      .then(text => {
+        msg.textContent = "✅ Successfully submitted!";
+        form.reset();
+      })
+      .catch(err => {
+        console.error(err);
+        msg.textContent = "❌ Error submitting form.";
+      });
+    });
+
+    /* ---------- Robot interactivity: rotate with pointer ---------- */
+    (function(){
+      const scene = document.getElementById('robotScene');
+      const robot = document.getElementById('robot');
+      let auto = true;
+      let raf = null;
+
+      // pointer controls: rotate robot based on pointer X/Y relative to scene center
+      function onPointerMove(e){
+        auto = false;
+        const rect = scene.getBoundingClientRect();
+        const cx = rect.left + rect.width/2;
+        const cy = rect.top + rect.height/2;
+        const px = (e.clientX - cx) / rect.width; // -0.5 .. 0.5
+        const py = (e.clientY - cy) / rect.height; // -0.5 .. 0.5
+
+        const rotY = px * 30; // left-right
+        const rotX = -py * 18; // up-down (negative to tilt forward)
+
+        scene.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      }
+
+      function onPointerLeave(){
+        // return to auto rotate after short delay
+        setTimeout(()=>{ auto = true; scene.style.transform = ''; }, 700);
+      }
+
+      // support touch and mouse
+      scene.addEventListener('pointermove', onPointerMove, {passive:true});
+      scene.addEventListener('pointerleave', onPointerLeave);
+      scene.addEventListener('pointerdown', ()=>{ auto=false; });
+      scene.addEventListener('pointerup', ()=>{ setTimeout(()=> auto=true, 700); });
+
+      // subtle breathing LED animation
+      setInterval(()=> {
+        const leds = document.querySelectorAll('.led');
+        leds.forEach((l,i)=> l.style.opacity = (0.6 + Math.abs(Math.sin(Date.now()/900 + i))*0.6).toFixed(2) );
+      }, 120);
+
+    })();
+  </script>
+
+</body>
+</html>
